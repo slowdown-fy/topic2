@@ -1,0 +1,26 @@
+# P5 视频服务的 MediaMTX 配置。在项目目录下运行：mediamtx mediamtx.yml
+# （垫片文件的相对路径以运行目录为准）
+
+logLevel: info
+
+api: true                       # 控制 API：service.py 用它查路径状态和读者数，默认只监听本机
+apiAddress: :9997
+
+rtsp: true                      # FFmpeg 通过 RTSP 把成片推进来
+rtspAddress: :8554
+rtspTransports: [tcp]
+
+rtmp: false                     # 用不到的协议先关掉
+hls: false
+srt: false
+moq: false
+
+webrtc: true                    # 网页通过 WHEP 读取
+webrtcAddress: :8889            # HTTP 信令：http://<服务器IP>:8889/<路径>/whep
+webrtcLocalUDPAddress: :8189    # 媒体流的 UDP 端口
+webrtcAdditionalHosts: [10.64.1.200]   # 浏览器能访问到的服务器地址，换机器时改这里
+
+paths:
+  plaza001:                     # 路径名 = plaza + 片段编号
+    alwaysAvailable: true       # 发布端离线时循环播放垫片，读者保持连接
+    alwaysAvailableFile: data/clips/001_idle.mp4

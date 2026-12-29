@@ -1,0 +1,10 @@
+{
+  "host": "0.0.0.0",
+  "port": 8080,
+  "public_base": "http://10.64.1.200:8080",
+  "webrtc_base": "http://10.64.1.200:8889",
+  "mediamtx_api": "http://127.0.0.1:9997",
+  "rtsp_publish": "rtsp://127.0.0.1:8554",
+  "data_dir": "data",
+  "require_reader": true
+}
